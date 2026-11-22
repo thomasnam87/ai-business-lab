@@ -2,7 +2,7 @@
 
 Used by the content_reviewer before a piece can reach READY_FOR_HUMAN_APPROVAL. Only applies when `monetization_decision = fiverr_link`.
 
-The exact legal and platform wording is NOT fixed in this repo. Before the first publish, a human must verify current requirements from official sources and record the approved wording below:
+The exact legal and platform wording is NOT fixed in this repo. Before the first publish, a human must verify current requirements from official sources (tracking status: `strategy/affiliate-verification.md`) and record the approved wording below:
 
 - Fiverr affiliate program terms (official Fiverr affiliate/help pages)
 - YouTube policy on paid promotion / disclosures (official YouTube Help)
