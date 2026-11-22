@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Experiment",
+  "description": "A recorded test. Decisions that change strategy need human approval.",
+  "type": "object",
+  "required": ["experiment_id", "hypothesis", "variable", "control", "variant"],
+  "properties": {
+    "experiment_id": { "type": "string" },
+    "hypothesis": { "type": "string" },
+    "variable": { "type": "string", "description": "What changes: hook pattern, topic angle, CTA, Fiverr service, etc." },
+    "control": { "type": "string" },
+    "variant": { "type": "string" },
+    "content_ids": { "type": "array", "items": { "type": "string" } },
+    "start_date": { "type": ["string", "null"], "format": "date" },
+    "end_date": { "type": ["string", "null"], "format": "date" },
+    "result": { "type": ["string", "null"] },
+    "decision": { "type": ["string", "null"], "enum": ["adopt", "reject", "iterate", "inconclusive", null] },
+    "decision_approved_by_human": { "type": ["boolean", "null"] }
+  }
+}

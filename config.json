@@ -10,5 +10,12 @@
     "ai_automation": 0.2,
     "ai_tools_workflows": 0.25,
     "outsourcing_fiverr": 0.1
+  },
+  "pillar_labels": {
+    "ai_video_ugc": "AI Video / UGC",
+    "faceless_youtube": "Faceless YouTube",
+    "ai_automation": "AI Automation / n8n / AI Agents",
+    "ai_tools_workflows": "AI Tools / workflows",
+    "outsourcing_fiverr": "Outsourcing / Fiverr"
   }
 }

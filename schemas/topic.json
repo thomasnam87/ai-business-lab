@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Topic",
+  "description": "A researched topic candidate. Scores follow strategy/scoring-model.md; evidence must never be invented, mark unknowns explicitly.",
+  "type": "object",
+  "required": ["topic_id", "topic", "pillar", "status"],
+  "properties": {
+    "topic_id": { "type": "string" },
+    "topic": { "type": "string" },
+    "keyword": { "type": "string" },
+    "pillar": { "type": "string", "description": "Must be a key of config.json -> pillars." },
+    "audience_problem": { "type": "string" },
+    "search_intent": { "type": "string" },
+    "hook_angle": { "type": "string" },
+    "recommended_fiverr_service": { "type": ["string", "null"] },
+    "scores": {
+      "type": "object",
+      "description": "Each 0-10, or null if unknown. Weights live in strategy/scoring-model.md.",
+      "properties": {
+        "demand": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "commercial_intent": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "fiverr_fit": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "content_potential": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "expertise_fit": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "competition_advantage": { "type": ["number", "null"], "minimum": 0, "maximum": 10 }
+      },
+      "additionalProperties": false
+    },
+    "total_score": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+    "priority": {
+      "type": ["string", "null"],
+      "enum": ["reject", "backlog", "test", "priority", null],
+      "description": "<5 reject; 5-6.9 backlog; 7-7.9 test; 8-10 priority."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["CANDIDATE", "SCORED", "APPROVED_FOR_PRODUCTION", "IN_PRODUCTION", "DONE", "REJECTED"]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "source"],
+        "properties": {
+          "claim": { "type": "string" },
+          "source": { "type": "string", "description": "URL or named source actually consulted." },
+          "retrieved": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "unknowns": { "type": "array", "items": { "type": "string" } },
+    "risks": { "type": "array", "items": { "type": "string" } }
+  }
+}

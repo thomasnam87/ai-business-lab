@@ -1,81 +1,59 @@
 {
+  "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "ContentItem",
+  "description": "One piece of content. Status lifecycle is defined in data/status-workflow.md.",
   "type": "object",
-  "required": [
-    "content_id",
-    "topic",
-    "pillar",
-    "status"
-  ],
+  "required": ["content_id", "topic", "pillar", "status"],
   "properties": {
-    "content_id": {
-      "type": "string"
+    "content_id": { "type": "string" },
+    "topic_id": { "type": ["string", "null"], "description": "Topic_ID in the Topics table." },
+    "topic": { "type": "string" },
+    "keyword": { "type": "string" },
+    "pillar": { "type": "string", "description": "Must be a key of config.json -> pillars." },
+    "intent": { "type": "string" },
+    "commercial_intent": { "type": "number", "minimum": 0, "maximum": 10 },
+    "hook": { "type": "string" },
+    "script": { "type": "string" },
+    "visual_plan": { "type": "array" },
+    "cta": { "type": "string" },
+    "monetization_decision": {
+      "type": "string",
+      "enum": ["pending", "fiverr_link", "no_monetization"],
+      "description": "Definition of done requires an approved Fiverr link OR an explicit no-monetization decision."
     },
-    "topic": {
-      "type": "string"
-    },
-    "keyword": {
-      "type": "string"
-    },
-    "pillar": {
-      "type": "string"
-    },
-    "intent": {
-      "type": "string"
-    },
-    "commercial_intent": {
-      "type": "number"
-    },
-    "hook": {
-      "type": "string"
-    },
-    "script": {
-      "type": "string"
-    },
-    "visual_plan": {
-      "type": "array"
-    },
-    "cta": {
-      "type": "string"
-    },
-    "fiverr_link_id": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
+    "fiverr_link_id": { "type": ["string", "null"], "description": "Link_ID in the Fiverr Links table. Required when monetization_decision = fiverr_link." },
+    "disclosure_included": { "type": ["boolean", "null"], "description": "Affiliate disclosure present (see strategy/disclosure-checklist.md)." },
+    "qa_result": { "type": ["string", "null"], "enum": ["PASS", "REVISE", "BLOCK", null] },
+    "qa_notes": { "type": ["string", "null"] },
     "status": {
-      "type": "string"
-    },
-    "views": {
-      "type": [
-        "number",
-        "null"
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "IN_REVIEW",
+        "REVISE",
+        "BLOCKED",
+        "READY_FOR_HUMAN_APPROVAL",
+        "APPROVED",
+        "PUBLISHED",
+        "MEASURED",
+        "ARCHIVED"
       ]
     },
-    "fiverr_clicks": {
-      "type": [
-        "number",
-        "null"
-      ]
-    },
-    "ftb": {
-      "type": [
-        "number",
-        "null"
-      ]
-    },
-    "commission_usd": {
-      "type": [
-        "number",
-        "null"
-      ]
-    },
-    "revenue_per_1k_views": {
-      "type": [
-        "number",
-        "null"
-      ]
+    "publish_date": { "type": ["string", "null"], "format": "date" },
+    "platform_urls": { "type": "object", "additionalProperties": { "type": "string" } },
+    "views": { "type": ["number", "null"], "minimum": 0 },
+    "retention": { "type": ["number", "null"] },
+    "fiverr_clicks": { "type": ["number", "null"], "minimum": 0 },
+    "ftb": { "type": ["number", "null"], "minimum": 0, "description": "Fiverr first-time buyers." },
+    "commission_usd": { "type": ["number", "null"], "minimum": 0 },
+    "commission_per_1k_views": { "type": ["number", "null"], "description": "North-star metric: commission_usd / views * 1000." },
+    "winner": { "type": ["boolean", "null"] },
+    "notes": { "type": ["string", "null"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "monetization_decision": { "const": "fiverr_link" } }, "required": ["monetization_decision"] },
+      "then": { "required": ["fiverr_link_id"], "properties": { "fiverr_link_id": { "type": "string" } } }
     }
-  }
+  ]
 }
