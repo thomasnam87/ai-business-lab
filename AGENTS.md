@@ -8,4 +8,6 @@ Rules: prefer evidence; browse current sources when freshness matters; use offic
 
 Autonomy: research yes; scoring yes; drafting yes; analytics yes; publishing no; silent strategy rewrites no.
 
+Writing style: every article, post, script, caption and email follows strategy/writing-style-no-ai-signs.md (no signs of AI writing).
+
 Definition of done: topic/intent, hook, script, visual plan, CTA, approved Fiverr link or explicit no-monetization decision, QA result, publish status, analytics after publication.
